@@ -536,13 +536,14 @@ footer.foot a{color:var(--tag-blue); text-decoration:none;}
 </footer>
 
 <script type="module">
-import { createClient, createAccount } from "https://esm.sh/genlayer-js@latest?bundle";
-import { studionet } from "https://esm.sh/genlayer-js@latest/chains?bundle";
+import { createClient, createAccount } from "https://esm.sh/genlayer-js@2.2.1?bundle";
+import { studionet } from "https://esm.sh/genlayer-js@2.2.1/chains?bundle";
 
 const CONTRACT = "0xe22165f2439904b2D5A290C109634416b1E090cE";
 const STUDIO_CHAIN = studionet;
 // Same-origin proxy (see _redirects): studio.genlayer.com/api sends no CORS headers.
 const RPC_ENDPOINT = window.location.origin + "/api";
+const PROXY_CHAIN = { ...STUDIO_CHAIN, rpcUrls: { ...STUDIO_CHAIN.rpcUrls, default: { ...STUDIO_CHAIN.rpcUrls.default, http: [RPC_ENDPOINT] } } };
 
 document.getElementById("contractShort").textContent =
   CONTRACT.slice(0, 6) + "…" + CONTRACT.slice(-4);
@@ -670,7 +671,7 @@ document.getElementById("clearActivityBtn").addEventListener("click", () => {
 
 /* ---------------- contract reads ---------------- */
 async function initReadClient() {
-  readClient = createClient({ chain: STUDIO_CHAIN, endpoint: RPC_ENDPOINT });
+  readClient = createClient({ chain: PROXY_CHAIN, endpoint: RPC_ENDPOINT });
 }
 
 async function loadPool() {
@@ -872,7 +873,7 @@ function activateTestAccount(acct) {
   walletMode = false; walletProvider = null; walletInfo = null;
   account = acct;
   accountAddress = acct.address;
-  writeClient = createClient({ chain: STUDIO_CHAIN, account, endpoint: RPC_ENDPOINT });
+  writeClient = createClient({ chain: PROXY_CHAIN, account, endpoint: RPC_ENDPOINT });
   safeSet(MODE_STORAGE_KEY, "test");
   renderAccountUI();
   renderActivity();
