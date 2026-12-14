@@ -541,6 +541,8 @@ import { studionet } from "https://esm.sh/genlayer-js@latest/chains?bundle";
 
 const CONTRACT = "0xe22165f2439904b2D5A290C109634416b1E090cE";
 const STUDIO_CHAIN = studionet;
+// Same-origin proxy (see _redirects): studio.genlayer.com/api sends no CORS headers.
+const RPC_ENDPOINT = window.location.origin + "/api";
 
 document.getElementById("contractShort").textContent =
   CONTRACT.slice(0, 6) + "…" + CONTRACT.slice(-4);
@@ -668,7 +670,7 @@ document.getElementById("clearActivityBtn").addEventListener("click", () => {
 
 /* ---------------- contract reads ---------------- */
 async function initReadClient() {
-  readClient = createClient({ chain: STUDIO_CHAIN });
+  readClient = createClient({ chain: STUDIO_CHAIN, endpoint: RPC_ENDPOINT });
 }
 
 async function loadPool() {
@@ -870,7 +872,7 @@ function activateTestAccount(acct) {
   walletMode = false; walletProvider = null; walletInfo = null;
   account = acct;
   accountAddress = acct.address;
-  writeClient = createClient({ chain: STUDIO_CHAIN, account });
+  writeClient = createClient({ chain: STUDIO_CHAIN, account, endpoint: RPC_ENDPOINT });
   safeSet(MODE_STORAGE_KEY, "test");
   renderAccountUI();
   renderActivity();

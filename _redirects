@@ -1,0 +1,2 @@
+/api/*  https://studio.genlayer.com/api/:splat  200
+/api    https://studio.genlayer.com/api  200
