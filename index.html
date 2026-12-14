@@ -880,8 +880,15 @@ function activateTestAccount(acct) {
 function restoreTestAccount() {
   const savedKey = safeGet(ACCOUNT_STORAGE_KEY);
   if (!savedKey) return false;
-  try { activateTestAccount(createAccount(savedKey)); return true; }
-  catch (e) { console.warn("Could not restore test account:", e); return false; }
+  const k = String(savedKey).trim();
+  const bare = k.replace(/^0x/i, "");
+  let lastErr = null;
+  for (const cand of ["0x" + bare, bare]) {
+    try { activateTestAccount(createAccount(cand)); return true; }
+    catch (e) { lastErr = e; }
+  }
+  console.warn("Could not restore test account:", lastErr);
+  return false;
 }
 function generateTestAccount() {
   const acct = createAccount();
